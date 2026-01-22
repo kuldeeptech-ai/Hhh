@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Claim Center - Multiple Rewards</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-gift"></i>
+                <h1>Gift Claim Center</h1>
+            </div>
+            <nav>
+                <a href="#" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="admin.html" class="nav-link">Admin</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <h2>Choose Your Reward!</h2>
+                <p>Select any gift below and complete simple tasks to claim it</p>
+            </section>
+
+            <section class="gifts-grid" id="giftsGrid">
+                <!-- Gifts will be dynamically loaded here -->
+            </section>
+
+            <section id="about" class="about">
+                <h3>How It Works</h3>
+                <div class="steps">
+                    <div class="step">
+                        <i class="fas fa-gift"></i>
+                        <h4>Choose Gift</h4>
+                        <p>Select any gift from our collection</p>
+                    </div>
+                    <div class="step">
+                        <i class="fab fa-youtube"></i>
+                        <h4>Subscribe</h4>
+                        <p>Subscribe to our YouTube channel</p>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-link"></i>
+                        <h4>Visit Link</h4>
+                        <p>Open the provided short link</p>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>Get Reward</h4>
+                        <p>Receive your gift code instantly!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Gift Claim Modal (Non-closable) -->
+    <div id="claimModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Tasks to Claim Gift</h3>
+                <!-- Close button removed for non-closable popup -->
+            </div>
+            <div class="modal-body">
+                <div class="selected-gift-info" id="selectedGiftInfo">
+                    <!-- Selected gift details will appear here -->
+                </div>
+
+                <div class="task" id="task1">
+                    <div class="task-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="task-content">
+                        <h4>Subscribe to YouTube Channel</h4>
+                        <p>Subscribe to our channel and stay updated</p>
+                        <a href="https://linktw.in/nybicP" target="_blank" class="task-link" id="youtubeLink">
+                            Subscribe Now
+                        </a>
+                        <button id="verifyYoutube" class="verify-btn" disabled>
+                            <i class="fas fa-check"></i> Verify Subscription
+                        </button>
+                    </div>
+                    <div class="task-status" id="task1Status">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+
+                <div class="task" id="task2">
+                    <div class="task-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="task-content">
+                        <h4>Visit Short Link</h4>
+                        <p>Open the short link to continue</p>
+                        <a href="https://tpi.li/XlmQN76l" target="_blank" class="task-link" id="shortLink">
+                            Open Link
+                        </a>
+                        <button id="verifyLink" class="verify-btn" disabled>
+                            <i class="fas fa-check"></i> Verify Visit
+                        </button>
+                    </div>
+                    <div class="task-status" id="task2Status">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+
+                <div class="gift-section" id="giftSection" style="display: none;">
+                    <div class="gift-box">
+                        <i class="fas fa-gift"></i>
+                        <h3>Congratulations!</h3>
+                        <p id="giftCode">Your gift code: <span id="generatedCode"></span></p>
+                        <button id="copyCode" class="copy-btn">
+                            <i class="fas fa-copy"></i> Copy Code
+                        </button>
+                        <button id="claimAnother" class="claim-another-btn">
+                            <i class="fas fa-plus"></i> Claim Another Gift
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Gift Successfully Claimed!</h3>
+            <p>Your gift code has been generated and copied to clipboard.</p>
+            <button id="closeSuccess" class="close-btn">Claim Another Gift</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
